@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Matthew Hendrix’s personal portfolio, including current work, selected projects, and experience.">
   <meta name="theme-color" content="#ffffff">
   <title>Matthew Hendrix — Portfolio</title>
@@ -40,9 +40,8 @@
   <div class="portfolio frame">
     <header class="profile">
       <h1>Matthew Hendrix</h1>
-      <!-- Replace the draft role and profile summary with your own. -->
-      <p class="discipline">Design &amp; development</p>
-      <p class="profile-summary">I’m interested in how design and code come together to make the web easier to use.</p>
+      <p class="discipline">Software Engineer</p>
+      <p class="profile-summary">I build software products and the tools that help engineering teams ship them.</p>
 
       <nav class="section-nav" aria-label="Portfolio sections">
         <ul>
@@ -74,8 +73,7 @@
     <main id="main" class="portfolio-content">
       <section id="about" aria-labelledby="about-heading">
         <h2 id="about-heading">About</h2>
-        <!-- Replace the draft introduction with your own. -->
-        <p class="bio">This is where I share what I’m working on and what I’ve learned along the way.</p>
+        <p class="bio">At Valvoline, I built a self-service developer portal in Go so engineers could handle routine DevOps requests on their own. I also work on cloud infrastructure and deployment automation. <span class="bio-secondary">Alongside that work, I build multiplayer Roblox games at MAD STUDIO and through Mayhem Studio Games, the studio I founded.</span></p>
 
         <div class="status">
           <h3>Currently</h3>
@@ -89,13 +87,26 @@
         <h2 id="experience-heading">Experience</h2>
         <ul class="experience-list">
           <li>
-            <article class="experience">
-              <p class="experience-date"><time datetime="2026-01">Jan 2026</time> – Present</p>
-              <div>
-                <h3>DevOps Engineering Co-op <span class="company">· Valvoline</span></h3>
-                <p>Built an internal developer portal in Go with GitHub sign-in so engineers could handle routine DevOps requests themselves. Maintained AWS and Kubernetes environments with Terraform, automated testing and deployments with GitHub Actions and Argo CD, and supported HashiCorp Vault and Akamai CDN.</p>
-              </div>
-            </article>
+            <a class="experience-link" href="https://vioc.com/" aria-labelledby="valvoline-role">
+              <article class="experience">
+                <p class="experience-date">
+                  <time datetime="2026-01">Jan</time> – <time datetime="2026-05">May 2026</time><br>
+                  <time datetime="2026-08">Aug 2026</time> – Present
+                </p>
+                <div>
+                  <h3 id="valvoline-role">DevOps Engineering Co-op <span class="company">· Valvoline <svg class="icon" aria-hidden="true"><use href="#arrow-out"/></svg></span></h3>
+                  <p>Built an internal developer portal in Go with GitHub sign-in so engineers could handle routine DevOps requests themselves. Maintained AWS and Kubernetes environments with Terraform, automated testing and deployments with GitHub Actions and Argo CD, and supported HashiCorp Vault and Akamai CDN.</p>
+                  <ul class="skill-tags" aria-label="Skills used at Valvoline">
+                    <li>Go</li>
+                    <li>AWS</li>
+                    <li>Kubernetes</li>
+                    <li>Terraform</li>
+                    <li>GitHub Actions</li>
+                    <li>Argo CD</li>
+                  </ul>
+                </div>
+              </article>
+            </a>
           </li>
           <li>
             <article class="experience">
@@ -103,6 +114,13 @@
               <div>
                 <h3>Software Engineer (Part-Time) <span class="company">· MAD STUDIO</span></h3>
                 <p>Optimized multiplayer systems for a live-service title that grew tenfold to an average of 5,000 concurrent players. Built game modes, player abilities, and interfaces. Now lead full-stack engineering and manage a cross-functional team for an upcoming title.</p>
+                <ul class="skill-tags" aria-label="Skills used at MAD STUDIO">
+                  <li>Roblox Studio</li>
+                  <li>Lua</li>
+                  <li>Multiplayer Systems</li>
+                  <li>UI Development</li>
+                  <li>Full-Stack Engineering</li>
+                </ul>
               </div>
             </article>
           </li>
@@ -112,6 +130,13 @@
               <div>
                 <h3>Founder &amp; Lead Developer <span class="company">· Mayhem Studio Games</span></h3>
                 <p>Founded a game studio whose titles reached 11M+ plays and generated $50,000+ in revenue. Led teams of up to ten and built server-authoritative multiplayer systems with custom anti-cheat, as well as persistent inventories, trading systems, and in-game economies.</p>
+                <ul class="skill-tags" aria-label="Skills used at Mayhem Studio Games">
+                  <li>Roblox Studio</li>
+                  <li>Lua</li>
+                  <li>Server-Authoritative Multiplayer</li>
+                  <li>Game Economies</li>
+                  <li>Team Leadership</li>
+                </ul>
               </div>
             </article>
           </li>
@@ -125,26 +150,26 @@
           <!-- Replace each preview image, link, title, and description with your project details. -->
           <li>
             <article class="project">
-              <a class="project-preview" href="assets/daymark.webp" aria-label="View the full-size Daymark screenshot">
-                <img src="assets/daymark.webp" width="760" height="440" alt="Daymark dashboard with a weekly activity chart and a list of focus sessions.">
-              </a>
               <div class="project-copy">
                 <h3>Daymark</h3>
                 <p>A dashboard for planning focus sessions and seeing how you spent your week.</p>
                 <p class="project-type">Sample dashboard</p>
               </div>
+              <a class="project-preview" href="assets/daymark.webp" aria-label="View the full-size Daymark screenshot">
+                <img src="assets/daymark.webp" width="760" height="440" alt="Daymark dashboard with a weekly activity chart and a list of focus sessions.">
+              </a>
             </article>
           </li>
           <li>
             <article class="project">
-              <a class="project-preview" href="assets/fieldnotes.webp" aria-label="View the full-size Fieldnotes screenshot">
-                <img src="assets/fieldnotes.webp" width="760" height="440" alt="Fieldnotes journal featuring a story about an alpine lake beside a photograph of the mountains." loading="lazy">
-              </a>
               <div class="project-copy">
                 <h3>Fieldnotes</h3>
                 <p>A travel journal for collecting trip notes, photographs, and places worth revisiting.</p>
                 <p class="project-type">Sample editorial site</p>
               </div>
+              <a class="project-preview" href="assets/fieldnotes.webp" aria-label="View the full-size Fieldnotes screenshot">
+                <img src="assets/fieldnotes.webp" width="760" height="440" alt="Fieldnotes journal featuring a story about an alpine lake beside a photograph of the mountains." loading="lazy">
+              </a>
             </article>
           </li>
         </ul>
@@ -167,7 +192,7 @@
       const readingLine = window.innerHeight * 0.38;
       const scrollLimit = document.documentElement.scrollHeight - window.innerHeight;
       const atBottom = scrollLimit > 0 && window.scrollY >= scrollLimit - 1;
-      let current = sections.findLast(({ heading }) => heading.getBoundingClientRect().top <= readingLine);
+      let current = sections.findLast(({ heading }) => heading.getBoundingClientRect().top <= readingLine) ?? sections[0];
 
       if (atBottom || scrollLimit <= 0) {
         const destination = sections.find(({ link, heading }) =>

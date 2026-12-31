@@ -119,7 +119,8 @@ a:hover {
 }
 
 .portfolio {
-  padding-block: var(--page-inset) 2rem;
+  --gutter: max(clamp(1.25rem, 5vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  padding-block: max(var(--page-inset), env(safe-area-inset-top)) 2rem;
 }
 
 .profile {
@@ -258,8 +259,7 @@ h1 {
   font-weight: 750;
 }
 
-.project-list > li + li,
-.experience-list > li + li {
+.project-list > li + li {
   margin-block-start: 1.625rem;
   padding-block-start: 1.625rem;
   border-block-start: 1px solid var(--subtle-line);
@@ -268,12 +268,14 @@ h1 {
 .project {
   display: grid;
   grid-template-columns: minmax(0, 10.75rem) minmax(0, 1fr);
+  grid-template-areas: "preview copy";
   gap: 1.5rem;
   align-items: start;
 }
 
 .project-preview {
   display: block;
+  grid-area: preview;
   border-radius: 0.4375rem;
 }
 
@@ -292,6 +294,10 @@ h1 {
 .project-preview:hover img,
 .project-preview:focus-visible img {
   border-color: var(--accent);
+}
+
+.project-copy {
+  grid-area: copy;
 }
 
 .project-copy h3 {
@@ -317,10 +323,40 @@ h1 {
   margin-block-start: 0.625rem;
 }
 
+.experience-list > li + li {
+  margin-block-start: 1rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--subtle-line);
+}
+
 .experience {
   display: grid;
   grid-template-columns: 8rem minmax(0, 1fr);
   gap: 1.25rem;
+  padding-block: 0.625rem;
+}
+
+.experience-link {
+  display: block;
+  margin-inline: -0.75rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.experience-link:hover,
+.experience-link:focus-visible {
+  color: var(--accent-hover);
+  background-color: #f7f9fe;
+}
+
+.experience-link .company {
+  color: inherit;
+}
+
+.experience-link .icon {
+  margin-inline-start: 0.125rem;
 }
 
 .experience h3 {
@@ -337,6 +373,22 @@ h1 {
 .company {
   color: var(--body);
   font-weight: 550;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-block-start: 0.75rem;
+}
+
+.skill-tags li {
+  padding: 0.1875rem 0.625rem;
+  border-radius: 999px;
+  color: var(--accent-hover);
+  background-color: var(--accent-soft);
+  font-size: 0.8125rem;
+  font-weight: 650;
 }
 
 .section-link {
@@ -388,15 +440,15 @@ h1 {
   font-weight: 700;
 }
 
-.archive-table .archive-year {
+.archive-table thead .archive-year {
   width: 10%;
 }
 
-.archive-table .archive-tools {
+.archive-table thead .archive-tools {
   width: 27%;
 }
 
-.archive-table .archive-preview {
+.archive-table thead .archive-preview {
   width: 13%;
 }
 
@@ -505,32 +557,188 @@ h1 {
   }
 }
 
-@media (max-width: 36rem) {
-  .archive-table th,
-  .archive-table td {
-    padding-inline: 0.25rem;
+@media (max-width: 47.99rem) {
+  .portfolio,
+  .archive-page {
+    padding-block-start: max(clamp(1.5rem, 7vw, 2.5rem), env(safe-area-inset-top));
   }
 
-  .archive-table thead th,
+  .profile h1,
+  .archive-page h1 {
+    font-size: clamp(2.125rem, 10vw, 3.25rem);
+  }
+
+  .discipline {
+    margin-block-start: 0.375rem;
+    font-size: 1.1875rem;
+  }
+
+  .profile-summary {
+    margin-block-start: 0.625rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .social-links {
+    margin-block-start: 0.625rem;
+  }
+
+  .section-nav {
+    margin-block-start: 0.75rem;
+  }
+
+  .section-nav a {
+    min-width: 2.75rem;
+    justify-content: center;
+  }
+
+  .portfolio-content {
+    margin-block-start: 1.25rem;
+  }
+
+  .portfolio-content h2 {
+    margin-block-end: 0.875rem;
+    font-size: 1.5rem;
+  }
+
+  .bio {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .bio-secondary {
+    display: block;
+    margin-block-start: 0.625rem;
+  }
+
+  .status {
+    margin-block-start: 1.25rem;
+    padding-block-start: 0.875rem;
+  }
+
+  .status-title {
+    margin-block-start: 0.25rem;
+  }
+
+  .portfolio-content section + section {
+    margin-block-start: 1.75rem;
+    padding-block-start: 1.25rem;
+  }
+
+  .archive-table .archive-preview a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    border-radius: 0.4375rem;
+    background-color: var(--accent-soft);
+  }
+}
+
+@media (max-width: 47.99rem) and (min-height: 28rem) {
+  :root {
+    --mobile-nav-space: calc(3.75rem + 1px + env(safe-area-inset-bottom));
+    scroll-padding-block-end: var(--mobile-nav-space);
+  }
+
+  .portfolio {
+    padding-block-end: calc(1.25rem + var(--mobile-nav-space));
+  }
+
+  .section-nav {
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0;
+    margin: 0;
+    padding-block: 0.375rem calc(0.375rem + env(safe-area-inset-bottom));
+    padding-inline: var(--gutter);
+    border-block-start: 1px solid var(--line);
+    background-color: var(--paper);
+  }
+
+  .section-nav ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+    max-width: 35rem;
+    margin-inline: auto;
+  }
+
+  .section-nav a {
+    display: flex;
+    min-height: 3rem;
+    padding: 0.25rem;
+    border-radius: 0.4375rem;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .section-nav a:active,
+  .section-nav a[aria-current] {
+    color: var(--accent-hover);
+    background-color: var(--accent-soft);
+  }
+}
+
+@media (max-width: 36rem) {
+  .archive-table {
+    display: block;
+    margin-block-start: 1.25rem;
+  }
+
+  .archive-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .archive-table tbody {
+    display: block;
+    border-block-start: 1px solid var(--subtle-line);
+  }
+
+  .archive-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "year preview" "project preview" "tools preview";
+    column-gap: 0.75rem;
+    padding-block: 0.875rem;
+    border-block-end: 1px solid var(--subtle-line);
+  }
+
+  .archive-table tbody th,
+  .archive-table tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .archive-table tbody th {
+    grid-area: project;
+    font-size: 1.0625rem;
+  }
+
   .archive-table tbody td {
     font-size: 0.875rem;
   }
 
   .archive-table .archive-year {
-    width: 16%;
+    grid-area: year;
   }
 
   .archive-table .archive-tools {
-    width: 28%;
+    grid-area: tools;
+    margin-block-start: 0.25rem;
   }
 
   .archive-table .archive-preview {
-    width: 22%;
-  }
-
-  .portfolio-content section + section {
-    margin-block-start: 2.5rem;
-    padding-block-start: 1.5rem;
+    grid-area: preview;
+    align-self: center;
   }
 
   .project,
@@ -539,16 +747,27 @@ h1 {
   }
 
   .project {
+    grid-template-areas: "copy" "preview";
     gap: 0.875rem;
   }
 
   .experience {
     gap: 0.375rem;
   }
+
+  .experience-link {
+    margin-inline: 0;
+    background-color: #f7f9fe;
+  }
+
+  .experience-link .experience {
+    padding-block: 0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   a,
+  .experience-link,
   .social-links a,
   .section-nav a::before,
   .project-preview img {
