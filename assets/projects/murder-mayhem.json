@@ -1,0 +1,21 @@
+{
+  "title": "Murder Mayhem",
+  "year": 2023,
+  "featured": false,
+  "label": "Multiplayer game development · Mayhem Studio Games",
+  "summary": "A multiplayer Roblox game with first-to-five duels, six competitive modes, and collectible items.",
+  "description": "Murder Mayhem is a multiplayer Roblox game from Mayhem Studio Games, the studio I founded and lead. Players can duel solo or in teams, with the match going to the first side to win five rounds. Competitive play offers six modes, including free-for-all, capture the flag, team deathmatch, and Juggernaut. Players earn coins to buy crates and unlock weapon abilities, collect items, and compete on leaderboards.\n\nMy work on Murder Mayhem has concluded.",
+  "tags": [
+    "Roblox Studio",
+    "Luau",
+    "Multiplayer Gameplay",
+    "Game Economy"
+  ],
+  "photos": [
+    {
+      "src": "assets/project-photos/murder-mayhem/roblox-icon.png",
+      "alt": "Murder Mayhem game icon showing two Roblox characters lit in pink and blue."
+    }
+  ],
+  "primaryPhoto": "assets/project-photos/murder-mayhem/roblox-icon.png"
+}

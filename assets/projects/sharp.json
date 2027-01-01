@@ -4,7 +4,7 @@
   "featured": true,
   "label": "Multiplayer game development · MAD STUDIO",
   "summary": "Co-developed a Roblox PvP game that went on to average more than 10,000 concurrent players. Built map voting, free-for-all gameplay, and several player perks and abilities.",
-  "description": "I built SHARP alongside MAD STUDIO’s owner, using the TMMX codebase as a starting point for a new PvP game. Some of the features I had built for TMMX carried over into SHARP.\n\nI built crucial gameplay systems, including player perks and abilities, free for all gameplay, and the map voting system. I also implemented several QoL features. SHARP went on to average more than 10,000 concurrent players.",
+  "description": "I built SHARP alongside MAD STUDIO’s owner, using the TMMX codebase as a starting point for a new PvP game. Some of the features I had built for TMMX carried over into SHARP.\n\nI built crucial gameplay systems, including player perks and abilities, free for all gameplay, and the map voting system. I also implemented several QoL features. SHARP went on to average more than 10,000 concurrent players.\n\nMy work on SHARP has concluded.",
   "tags": [
     "Roblox Studio",
     "Luau",

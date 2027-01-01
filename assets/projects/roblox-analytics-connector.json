@@ -1,0 +1,25 @@
+{
+  "title": "Roblox Analytics MCP Connection",
+  "year": 2026,
+  "featured": false,
+  "label": "Agentic engineering · Retired",
+  "summary": "Built a read-only Model Context Protocol (MCP) server that let ChatGPT query Roblox game analytics through Open Cloud.",
+  "description": "I built this connector to bring Roblox analytics into my agentic engineering workflow. From ChatGPT, I could look up metrics such as retention, engagement, and revenue, then compare them across releases or break them down by dimensions such as device platform.\n\nI wrote the server in TypeScript for Cloudflare Workers, with OAuth sign-in and read-only analytics tools scoped to approved games. The connector included a searchable catalog of 184 documented metrics and returned timestamps and data-quality flags to help interpret results.\n\nI retired the connector after Roblox added built-in Open Cloud analytics access to its Studio MCP server.",
+  "tags": [
+    "TypeScript",
+    "Node.js",
+    "Model Context Protocol",
+    "Cloudflare Workers",
+    "Roblox Open Cloud",
+    "OAuth",
+    "Agentic Engineering"
+  ],
+  "links": [
+    {
+      "label": "Roblox Studio MCP documentation",
+      "href": "https://create.roblox.com/docs/studio/mcp-open-cloud"
+    }
+  ],
+  "photos": [],
+  "primaryPhoto": null
+}

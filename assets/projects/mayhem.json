@@ -1,0 +1,21 @@
+{
+  "title": "MAYHEM",
+  "year": 2026,
+  "featured": false,
+  "label": "Multiplayer game development · Mayhem Studio Games",
+  "summary": "A fast-paced Roblox free-for-all with unlockable abilities, elimination streaks, and more than 100 weapon skins.",
+  "description": "MAYHEM is a Roblox game from Mayhem Studio Games built around free-for-all matches with no teams. Players compete with blades and firearms, unlock abilities, and try to keep their elimination streaks going. Match rewards unlock more than 100 weapon skins. The game supports desktop, mobile, tablet, and console.\n\nMayhem Studio Games continues to maintain MAYHEM.",
+  "tags": [
+    "Roblox Studio",
+    "Luau",
+    "Multiplayer Gameplay",
+    "Cross-Platform Development"
+  ],
+  "photos": [
+    {
+      "src": "assets/project-photos/mayhem/roblox-icon.png",
+      "alt": "MAYHEM game icon showing a Roblox character beside an explosion in a shipping yard."
+    }
+  ],
+  "primaryPhoto": "assets/project-photos/mayhem/roblox-icon.png"
+}
