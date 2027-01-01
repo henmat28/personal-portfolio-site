@@ -353,6 +353,12 @@ h1 {
   background-color: #f7f9fe;
 }
 
+.current-project .project-link {
+  margin-inline: -1rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.875rem;
+}
+
 .experience-link .company {
   color: inherit;
 }
