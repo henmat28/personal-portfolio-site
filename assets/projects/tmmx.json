@@ -1,0 +1,21 @@
+{
+  "title": "The Mad Murderer X",
+  "year": 2025,
+  "featured": false,
+  "label": "Multiplayer game development · MAD STUDIO",
+  "summary": "Built gameplay systems for a live Roblox game that grew from around 500 to 4,000 concurrent players during my time on the project.",
+  "description": "I joined MAD STUDIO’s The Mad Murderer X (TMMX) team in summer 2025. The Roblox game had been in development since 2021 and averaged around 500 concurrent players when I joined. It reached around 4,000 concurrent players during my time on the project.\n\nMy largest gameplay contribution was Cat Attack, a new game mode where players fight against a giant cat boss. This mode required lots of visual FX and advanced mathematics scripting. I also added global polls, in-game update logs, and a range of QoL improvements.",
+  "tags": [
+    "Roblox Studio",
+    "Luau",
+    "Multiplayer Gameplay",
+    "LiveOps"
+  ],
+  "photos": [
+    {
+      "src": "assets/project-photos/tmmx/roblox-thumbnail.png",
+      "alt": "Official TMMX thumbnail."
+    }
+  ],
+  "primaryPhoto": "assets/project-photos/tmmx/roblox-thumbnail.png"
+}

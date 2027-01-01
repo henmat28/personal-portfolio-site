@@ -2,6 +2,7 @@
   "title": "Element Suite",
   "year": 2026,
   "featured": true,
+  "label": "Desktop app development · Personal Project",
   "summary": "A collection of desktop apps for macOS and Windows covering image editing, media production, writing, and engineering documentation.",
   "description": "I started Element Suite to practice building native desktop apps for macOS and Windows. I also noticed a gap in quality between expensive creative software and free ones, so I developed my own premium suite. I do not currently plan to release it publicly. The Suite hub lets me install, update, and launch the apps, as well as open files from shared project folders.",
   "tags": [
