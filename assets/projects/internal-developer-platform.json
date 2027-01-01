@@ -1,0 +1,18 @@
+{
+  "title": "Internal Developer Platform",
+  "year": 2026,
+  "featured": true,
+  "label": "Platform engineering & DevOps · Valvoline",
+  "summary": "Built an internal platform in Go that gives Valvoline developers self-service AWS tools based on their GitHub team memberships.",
+  "description": "As a DevOps Engineering Co-op at Valvoline, I designed and built an internal developer platform in Go for teams across the engineering organization. Developers sign in with their existing GitHub accounts, and their GitHub team memberships determine which tools and resources they can access.\n\nI built an Amazon SQS dead letter queue reader so developers could inspect failed messages and investigate application issues through the platform. It gave them a way to troubleshoot independently, reducing the need for direct AWS console access and routine DevOps support.\n\nI developed this proprietary platform at Valvoline for internal use. This overview describes my contributions at a high level.",
+  "tags": [
+    "Go",
+    "AWS",
+    "GitHub API",
+    "Role-Based Access Control",
+    "Platform Engineering",
+    "DevOps"
+  ],
+  "photos": [],
+  "primaryPhoto": null
+}
