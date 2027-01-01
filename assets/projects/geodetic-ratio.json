@@ -1,0 +1,32 @@
+{
+  "title": "Geodetic Ratio, Color Sequences, and Their Relation on Graphs",
+  "year": 2022,
+  "featured": true,
+  "label": "Mathematical research & algorithm development",
+  "summary": "Published graph theory research that introduced the geodetic ratio and developed a polynomial-time algorithm to compute an upper bound in Java and MATLAB.",
+  "description": "In 2022, I researched graph theory at The Gatton Academy of Mathematics and Science at Western Kentucky University under the mentorship of Dr. Mustafa Atici. As a researcher and co-author, I investigated how geodetic sets relate to graph color sequences.\n\nWe introduced the geodetic ratio, established its relationship to color sequences, and developed a polynomial-time algorithm to compute an upper bound for the ratio. I helped design and implement the algorithm in MATLAB and Java. I presented the research at the WKU Mathematics Symposium and the 34th Midwestern Conference on Combinatorics and Combinatorial Computing (MCCCC34) at Illinois State University.\n\nMustafa Atici, Matthew Hendrix, and Aathman Bhavaraju co-authored the peer-reviewed paper in Combinatorics and Combinatorial Computing, Springer Proceedings in Mathematics & Statistics, vol. 516, pp. 31–45 (2026). DOI 10.1007/978-3-032-08549-8_2.",
+  "tags": [
+    "Java",
+    "MATLAB",
+    "Graph Theory",
+    "Algorithm Design",
+    "Mathematical Proofs",
+    "Academic Research"
+  ],
+  "links": [
+    {
+      "label": "Read the Springer publication",
+      "href": "https://link.springer.com/chapter/10.1007/978-3-032-08549-8_2"
+    },
+    {
+      "label": "WKU Mathematics Symposium",
+      "href": "https://www.wku.edu/math/symposium2022fallscheduleabstracts.php"
+    },
+    {
+      "label": "MCCCC34 presentation abstract",
+      "href": "https://cpb-us-w2.wpmucdn.com/about.illinoisstate.edu/dist/9/460/files/2022/10/Bhavaraju.pdf"
+    }
+  ],
+  "photos": [],
+  "primaryPhoto": null
+}

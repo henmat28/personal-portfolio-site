@@ -5,7 +5,7 @@ export const projectPhotoDirectory = 'assets/project-photos/';
 const imagePath = /^assets\/(?:[\w-]+\/)*[\w-]+\.(?:avif|gif|jpe?g|png|webp)$/i;
 
 function validateProject(project) {
-  const { id, title, year, featured, label, summary, description, tags, photos, primaryPhoto } = project;
+  const { id, title, year, featured, label, summary, description, tags, links = [], photos, primaryPhoto } = project;
   if (typeof id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || id.length > 80) {
     throw new Error('The project needs a valid ID.');
   }
@@ -20,6 +20,11 @@ function validateProject(project) {
   }
   if (!Array.isArray(tags) || tags.length > 16 || tags.some(tag => typeof tag !== 'string' || !tag.trim() || tag.length > 40)) {
     throw new Error('Use up to 16 tags with 1–40 characters each.');
+  }
+  if (!Array.isArray(links) || links.some(link =>
+    typeof link?.label !== 'string' || !link.label.trim() ||
+    typeof link.href !== 'string' || !URL.canParse(link.href) || new URL(link.href).protocol !== 'https:')) {
+    throw new Error('Project links need a label and an absolute HTTPS URL.');
   }
   if (!Array.isArray(photos) || photos.length > 16 || photos.some(photo =>
     !photo || typeof photo.src !== 'string' || !imagePath.test(photo.src) ||

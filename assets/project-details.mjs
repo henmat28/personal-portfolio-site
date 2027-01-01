@@ -17,6 +17,7 @@ dialog.innerHTML = `
     <div class="project-detail-content" hidden>
       <p class="project-detail-summary"></p>
       <div class="project-detail-description"></div>
+      <ul class="project-detail-links" aria-label="Project links" hidden></ul>
       <div class="project-detail-tools" hidden>
         <h3>Built with</h3>
         <ul class="skill-tags"></ul>
@@ -40,6 +41,7 @@ const content = dialog.querySelector('.project-detail-content');
 const summary = dialog.querySelector('.project-detail-summary');
 const gallery = dialog.querySelector('.project-gallery');
 const description = dialog.querySelector('.project-detail-description');
+const links = dialog.querySelector('.project-detail-links');
 const tools = dialog.querySelector('.project-detail-tools');
 const tags = tools.querySelector('ul');
 const enlargedImage = imageDialog.querySelector('img');
@@ -93,6 +95,18 @@ function openProject(id, trigger) {
     heading.textContent = project.title;
     summary.textContent = project.summary;
     description.replaceChildren(...paragraphs(project.description));
+    const projectLinks = project.links ?? [];
+    links.hidden = !projectLinks.length;
+    links.replaceChildren(...projectLinks.map(({ label, href }) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = label;
+      item.append(link);
+      return item;
+    }));
     tags.replaceChildren(...project.tags.map(text => {
       const tag = document.createElement('li');
       tag.textContent = text;
