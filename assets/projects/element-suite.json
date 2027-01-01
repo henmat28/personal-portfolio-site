@@ -3,7 +3,7 @@
   "year": 2026,
   "featured": true,
   "summary": "A collection of desktop apps for macOS and Windows covering image editing, media production, writing, and engineering documentation.",
-  "description": "I started Element Suite to practice building native desktop apps for macOS and Windows. I also wanted alternatives to creative software I liked but found too expensive, so I decided to build my own. The Suite hub lets me install, update, and launch the apps and open files from shared project folders.\n\nElement Photo is a layered image editor, and Element Docs is an engineering documentation editor for technical specs, agent instructions, and READMEs. The suite also includes Video for video editing, Sound for audio and music editing, Shift for file conversion, Write for authors, and Pixel for 2D art and sprite editing.",
+  "description": "I started Element Suite to practice building native desktop apps for macOS and Windows. I also noticed a gap in quality between expensive creative software and free ones, so I developed my own premium suite. I do not currently plan to release it publicly. The Suite hub lets me install, update, and launch the apps, as well as open files from shared project folders.",
   "tags": [
     "Rust",
     "egui",
@@ -13,7 +13,7 @@
     {
       "src": "assets/project-photos/element-suite/suite-home.png",
       "alt": "Element Suite Home screen with a Projects card, file shortcuts, and a grid of installed apps.",
-      "description": "The Element Suite hub brings project folders, recent files, and installed apps together."
+      "description": "The Element Suite hub brings project folders, recent files, and installed apps together.\n\nThe suite also includes Video for video editing, Sound for audio and music editing, Shift for file conversion, Write for authors, and Pixel for 2D art and sprite editing."
     },
     {
       "src": "assets/project-photos/element-suite/element-photo.png",
