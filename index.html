@@ -74,7 +74,9 @@
     <main id="main" class="portfolio-content">
       <section id="about" aria-labelledby="about-heading">
         <h2 id="about-heading">About</h2>
-        <p class="bio">At Valvoline, I built a self-service developer portal in Go so engineers could handle routine DevOps requests on their own. I also work on cloud infrastructure and deployment automation. <span class="bio-secondary">Alongside that work, I build multiplayer Roblox games at MAD STUDIO and through Mayhem Studio Games, the studio I founded.</span></p>
+        <p class="bio">Hey, I'm Matthew! I am a software engineer who likes building tools that automate the repetitive parts of a developer's day. I am also curious about AI, robotics, and how software interacts with the physical world.</p>
+        <p class="bio">I am currently in my second term of the Valvoline Engineering Co-op. Right now I am mostly working with day-to-day DevOps work, including maintaining AWS and Kubernetes environments, supporting testing and deployments, and handling routine requests from developers.</p>
+        <p class="bio">I have also spent several years designing and building multiplayer Roblox games at MAD STUDIO and Mayhem Studio Games, the studio I founded.</p>
       </section>
 
       <section class="current-project" aria-labelledby="current-project-heading">
@@ -157,16 +159,30 @@
 
     <footer class="site-footer">
       <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
+      <p>This portfolio was built with Node.js and deployed with Vercel.</p>
     </footer>
   </div>
 
   <script>
-    const sections = Array.from(document.querySelectorAll('.section-nav a'), link => ({
+    const sectionNav = document.querySelector('.section-nav');
+    const sections = Array.from(sectionNav.querySelectorAll('a'), link => ({
       link,
       heading: document.querySelector(`${link.hash} h2`),
     }));
+    let activeSection;
+    let scrollingToShortcut = false;
+    let scrollSettleTimer;
+
+    function selectSection(section) {
+      if (activeSection === section) return;
+      activeSection?.link.removeAttribute('aria-current');
+      section.link.setAttribute('aria-current', 'location');
+      sectionNav.style.setProperty('--section-index', sections.indexOf(section));
+      activeSection = section;
+    }
 
     function markCurrentSection() {
+      if (scrollingToShortcut) return;
       const readingLine = window.innerHeight * 0.38;
       const scrollLimit = document.documentElement.scrollHeight - window.innerHeight;
       const atBottom = scrollLimit > 0 && window.scrollY >= scrollLimit - 1;
@@ -178,13 +194,31 @@
         current = destination ?? (atBottom ? sections.at(-1) : current);
       }
 
-      for (const section of sections) {
-        if (section === current) section.link.setAttribute('aria-current', 'location');
-        else section.link.removeAttribute('aria-current');
-      }
+      selectSection(current);
     }
 
-    window.addEventListener('scroll', markCurrentSection, { passive: true });
+    function waitForScrollToSettle() {
+      clearTimeout(scrollSettleTimer);
+      scrollSettleTimer = setTimeout(() => {
+        scrollingToShortcut = false;
+        markCurrentSection();
+      }, 140);
+    }
+
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const shortcut = event.target.closest('.section-nav a, .site-footer a[href="#top"]');
+      if (!shortcut) return;
+      const destination = shortcut.hash === '#top' ? sections[0] : sections.find(({ link }) => link === shortcut);
+      scrollingToShortcut = true;
+      selectSection(destination);
+      waitForScrollToSettle();
+    });
+
+    window.addEventListener('scroll', () => {
+      if (scrollingToShortcut) waitForScrollToSettle();
+      else markCurrentSection();
+    }, { passive: true });
     window.addEventListener('resize', markCurrentSection);
     window.addEventListener('hashchange', markCurrentSection);
     markCurrentSection();
