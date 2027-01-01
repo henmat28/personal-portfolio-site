@@ -9,6 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ffffff'/%3E%3Cpath d='M6 23V9h3l6 8 6-8h3v14h-3v-9l-6 8-6-8v9z' fill='%2314233e'/%3E%3Ccircle cx='27' cy='22' r='2' fill='%232454a8'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/hanken-grotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script type="module" src="assets/project-details.mjs"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -74,13 +75,14 @@
       <section id="about" aria-labelledby="about-heading">
         <h2 id="about-heading">About</h2>
         <p class="bio">At Valvoline, I built a self-service developer portal in Go so engineers could handle routine DevOps requests on their own. I also work on cloud infrastructure and deployment automation. <span class="bio-secondary">Alongside that work, I build multiplayer Roblox games at MAD STUDIO and through Mayhem Studio Games, the studio I founded.</span></p>
+      </section>
 
-        <div class="status">
-          <h3>Currently</h3>
-          <!-- Replace this update when you have a current project to feature. -->
-          <p class="status-title">Building this portfolio</p>
-          <p class="status-description">I’m writing up the first projects to share here.</p>
-        </div>
+      <section class="current-project" aria-labelledby="current-project-heading">
+        <a class="project-link" href="?project=element-suite" data-project="element-suite" aria-haspopup="dialog" aria-labelledby="current-project-heading current-project-title">
+          <h2 id="current-project-heading">Current project</h2>
+          <p class="current-project-title" id="current-project-title">Element Suite <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></p>
+          <p class="current-project-description">A set of creativity tools for artists, photographers, video editors, engineers, and more.</p>
+        </a>
       </section>
 
       <section id="experience" aria-labelledby="experience-heading">
@@ -147,31 +149,7 @@
       <section id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Selected projects</h2>
         <ul class="project-list">
-          <!-- Replace each preview image, link, title, and description with your project details. -->
-          <li>
-            <article class="project">
-              <div class="project-copy">
-                <h3>Daymark</h3>
-                <p>A dashboard for planning focus sessions and seeing how you spent your week.</p>
-                <p class="project-type">Sample dashboard</p>
-              </div>
-              <a class="project-preview" href="assets/daymark.webp" aria-label="View the full-size Daymark screenshot">
-                <img src="assets/daymark.webp" width="760" height="440" alt="Daymark dashboard with a weekly activity chart and a list of focus sessions.">
-              </a>
-            </article>
-          </li>
-          <li>
-            <article class="project">
-              <div class="project-copy">
-                <h3>Fieldnotes</h3>
-                <p>A travel journal for collecting trip notes, photographs, and places worth revisiting.</p>
-                <p class="project-type">Sample editorial site</p>
-              </div>
-              <a class="project-preview" href="assets/fieldnotes.webp" aria-label="View the full-size Fieldnotes screenshot">
-                <img src="assets/fieldnotes.webp" width="760" height="440" alt="Fieldnotes journal featuring a story about an alpine lake beside a photograph of the mountains." loading="lazy">
-              </a>
-            </article>
-          </li>
+          <!-- featured-projects -->
         </ul>
         <a class="section-link" href="archive.html">View Full Project Archive <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
       </section>

@@ -1,8 +1,21 @@
-import { copyFile, cp, mkdir, readFile, readdir, rm, stat } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkProjectPhotos, projectPhotoDirectory, readProjects, renderProjects } from './projects.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
 const origin = 'https://portfolio.invalid';
+const projects = await readProjects(root);
+const publishedPhotos = await checkProjectPhotos(projects, root);
+const publishedPhotoPaths = new Set(publishedPhotos);
+for (const photo of publishedPhotos) {
+  const parts = photo.split('/');
+  while (parts.length > 2) {
+    parts.pop();
+    publishedPhotoPaths.add(parts.join('/'));
+  }
+}
 
 const entries = await readdir(root, { withFileTypes: true });
 const pages = entries.filter(entry => entry.isFile() && entry.name.endsWith('.html'));
@@ -15,8 +28,18 @@ if (!files.includes('index.html')) {
 await rm(output, { recursive: true, force: true });
 await mkdir(output);
 await Promise.all([
-  ...files.map(file => copyFile(new URL(file, root), new URL(file, output))),
-  cp(new URL('assets/', root), new URL('assets/', output), { recursive: true }),
+  ...pages.map(async ({ name }) => {
+    const source = await readFile(new URL(name, root), 'utf8');
+    await writeFile(new URL(name, output), renderProjects(source, projects));
+  }),
+  copyFile(new URL('styles.css', root), new URL('styles.css', output)),
+  cp(new URL('assets/', root), new URL('assets/', output), {
+    recursive: true,
+    filter: source => {
+      const asset = relative(fileURLToPath(root), source).split(sep).join('/');
+      return !asset.startsWith(projectPhotoDirectory) || publishedPhotoPaths.has(asset);
+    },
+  }),
 ]);
 
 for (const file of files) {

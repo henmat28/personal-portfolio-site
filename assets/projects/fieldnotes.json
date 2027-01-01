@@ -1,0 +1,20 @@
+{
+  "title": "Fieldnotes",
+  "year": 2026,
+  "featured": true,
+  "label": "Sample editorial site",
+  "summary": "A travel journal for collecting trip notes, photographs, and places worth revisiting.",
+  "description": "Fieldnotes is a travel journal concept that pairs short entries with the photographs that go with them. The sample article puts the story and its featured image side by side, with the date and location close to the title.\n\nThe journal format leaves room for quick notes or longer stories, so the same layout can work for a day trip or a more detailed travel entry.",
+  "tags": [
+    "HTML",
+    "CSS"
+  ],
+  "photos": [
+    {
+      "src": "assets/fieldnotes.webp",
+      "alt": "Fieldnotes journal featuring a story about an alpine lake beside a photograph of the mountains.",
+      "description": "This entry places the opening of the story next to its featured photograph. The date and location above the title give the reader context before they start reading."
+    }
+  ],
+  "primaryPhoto": "assets/fieldnotes.webp"
+}

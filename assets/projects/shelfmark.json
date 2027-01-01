@@ -1,0 +1,14 @@
+{
+  "title": "Shelfmark",
+  "year": 2025,
+  "featured": false,
+  "label": "Sample concept",
+  "summary": "A reading list for saving books and notes.",
+  "description": "Shelfmark is a sample reading-list concept for keeping track of books and the notes you take while reading. It would give you one place to revisit a book you saved or find an observation you wanted to remember.",
+  "tags": [
+    "JavaScript",
+    "CSS"
+  ],
+  "photos": [],
+  "primaryPhoto": null
+}

@@ -9,6 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ffffff'/%3E%3Cpath d='M6 23V9h3l6 8 6-8h3v14h-3v-9l-6 8-6-8v9z' fill='%2314233e'/%3E%3Ccircle cx='27' cy='22' r='2' fill='%232454a8'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/hanken-grotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script type="module" src="assets/project-details.mjs"></script>
 </head>
 <body>
   <main class="archive-page frame">
@@ -28,34 +29,11 @@
           <th class="archive-year" role="columnheader" scope="col">Year</th>
           <th role="columnheader" scope="col">Project</th>
           <th class="archive-tools" role="columnheader" scope="col">Built with</th>
-          <th class="archive-preview" role="columnheader" scope="col">Preview</th>
+          <th class="archive-preview" role="columnheader" scope="col">Details</th>
         </tr>
       </thead>
       <tbody role="rowgroup">
-        <tr role="row">
-          <td class="archive-year" role="cell"><time datetime="2026">2026</time></td>
-          <th role="rowheader" scope="row">Daymark <span>A dashboard for planning focus sessions.</span></th>
-          <td class="archive-tools" role="cell">HTML, CSS</td>
-          <td class="archive-preview" role="cell"><a href="assets/daymark.webp" aria-label="View Daymark screenshot">View</a></td>
-        </tr>
-        <tr role="row">
-          <td class="archive-year" role="cell"><time datetime="2026">2026</time></td>
-          <th role="rowheader" scope="row">Fieldnotes <span>A travel journal for trip notes and photographs.</span></th>
-          <td class="archive-tools" role="cell">HTML, CSS</td>
-          <td class="archive-preview" role="cell"><a href="assets/fieldnotes.webp" aria-label="View Fieldnotes screenshot">View</a></td>
-        </tr>
-        <tr role="row">
-          <td class="archive-year" role="cell"><time datetime="2025">2025</time></td>
-          <th role="rowheader" scope="row">Shelfmark <span>A reading list for saving books and notes.</span></th>
-          <td class="archive-tools" role="cell">JavaScript, CSS</td>
-          <td class="archive-preview" role="cell">—</td>
-        </tr>
-        <tr role="row">
-          <td class="archive-year" role="cell"><time datetime="2024">2024</time></td>
-          <th role="rowheader" scope="row">Component Library <span>A set of reusable interface components.</span></th>
-          <td class="archive-tools" role="cell">React, CSS</td>
-          <td class="archive-preview" role="cell">—</td>
-        </tr>
+        <!-- archive-projects -->
       </tbody>
     </table>
   </main>

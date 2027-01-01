@@ -1,0 +1,14 @@
+{
+  "title": "Component Library",
+  "year": 2024,
+  "featured": false,
+  "label": "Sample concept",
+  "summary": "A set of reusable interface components.",
+  "description": "This sample project illustrates how a small collection of shared React components could keep common interface patterns consistent across a product. The library would organize each component alongside examples of how to use it.",
+  "tags": [
+    "React",
+    "CSS"
+  ],
+  "photos": [],
+  "primaryPhoto": null
+}
