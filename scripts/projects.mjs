@@ -98,5 +98,6 @@ function archiveRow(project) {
 export function renderProjects(source, projects) {
   return source
     .replace('<!-- featured-projects -->', () => projects.filter(project => project.featured).map(projectCard).join('\n'))
-    .replace('<!-- archive-projects -->', () => projects.map(archiveRow).join('\n'));
+    .replace('<!-- archive-projects -->', () => projects.map(archiveRow).join('\n'))
+    .replace('<!-- project-data -->', () => JSON.stringify(projects).replaceAll('<', '\\u003c'));
 }

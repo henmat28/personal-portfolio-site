@@ -1,3 +1,5 @@
+const projects = JSON.parse(document.getElementById('project-data').textContent);
+const closeIcon = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>';
 const dialog = document.createElement('dialog');
 dialog.className = 'project-dialog';
 dialog.setAttribute('aria-labelledby', 'project-detail-title');
@@ -6,7 +8,7 @@ dialog.innerHTML = `
     <h2 id="project-detail-title">Project details</h2>
     <form method="dialog">
       <button class="project-detail-close" type="submit" aria-label="Close project details" autofocus>
-        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+        ${closeIcon}
       </button>
     </form>
   </header>
@@ -22,7 +24,15 @@ dialog.innerHTML = `
       <section class="project-gallery" aria-label="Project photos" hidden></section>
     </div>
   </div>`;
-document.body.append(dialog);
+const imageDialog = document.createElement('dialog');
+imageDialog.className = 'project-image-dialog';
+imageDialog.setAttribute('aria-label', 'Enlarged project image');
+imageDialog.innerHTML = `
+  <form method="dialog">
+    <button class="project-detail-close" type="submit" aria-label="Close enlarged image" autofocus>${closeIcon}</button>
+  </form>
+  <img class="project-gallery-photo" alt="">`;
+document.body.append(dialog, imageDialog);
 
 const heading = dialog.querySelector('h2');
 const status = dialog.querySelector('.project-detail-status');
@@ -32,17 +42,9 @@ const gallery = dialog.querySelector('.project-gallery');
 const description = dialog.querySelector('.project-detail-description');
 const tools = dialog.querySelector('.project-detail-tools');
 const tags = tools.querySelector('ul');
+const enlargedImage = imageDialog.querySelector('img');
 
 let opener;
-let requestNumber = 0;
-
-async function loadProject(id) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || id.length > 80) return null;
-  const response = await fetch(new URL(`projects/${id}.json`, import.meta.url));
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error('The project could not be loaded.');
-  return response.json();
-}
 
 function paragraphs(text) {
   return text.trim().split(/\n\s*\n/).map(part => {
@@ -62,7 +64,18 @@ function renderGallery(photos) {
     image.alt = photo.alt;
     image.loading = index === 0 ? 'eager' : 'lazy';
     image.decoding = 'async';
-    figure.append(image);
+    const button = document.createElement('button');
+    button.className = 'project-photo-button';
+    button.type = 'button';
+    button.setAttribute('aria-label', `Enlarge image: ${photo.alt}`);
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', () => {
+      enlargedImage.src = photo.src;
+      enlargedImage.alt = photo.alt;
+      imageDialog.showModal();
+    });
+    button.append(image);
+    figure.append(button);
 
     if (photo.description?.trim()) {
       const caption = document.createElement('figcaption');
@@ -73,24 +86,10 @@ function renderGallery(photos) {
   }));
 }
 
-async function openProject(id, trigger) {
-  const currentRequest = ++requestNumber;
+function openProject(id, trigger) {
+  const project = projects.find(project => project.id === id);
   opener = trigger;
-  heading.textContent = 'Project details';
-  content.hidden = true;
-  status.hidden = false;
-  status.textContent = 'Loading project…';
-  if (!dialog.open) dialog.showModal();
-  dialog.scrollTop = 0;
-
-  try {
-    const project = await loadProject(id);
-    if (currentRequest !== requestNumber || !dialog.open) return;
-    if (!project) {
-      status.textContent = 'This project could not be found.';
-      return;
-    }
-
+  if (project) {
     heading.textContent = project.title;
     summary.textContent = project.summary;
     description.replaceChildren(...paragraphs(project.description));
@@ -103,11 +102,14 @@ async function openProject(id, trigger) {
     renderGallery(project.photos);
     status.hidden = true;
     content.hidden = false;
-  } catch {
-    if (currentRequest === requestNumber && dialog.open) {
-      status.textContent = 'Project details could not be loaded. Close this window and try again.';
-    }
+  } else {
+    heading.textContent = 'Project details';
+    content.hidden = true;
+    status.hidden = false;
+    status.textContent = 'This project could not be found.';
   }
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
 }
 
 document.addEventListener('click', event => {
@@ -117,13 +119,14 @@ document.addEventListener('click', event => {
   openProject(link.dataset.project, link);
 });
 
-let backdropPress = false;
-dialog.addEventListener('pointerdown', event => { backdropPress = event.target === dialog; });
-dialog.addEventListener('click', event => {
-  if (backdropPress && event.target === dialog) dialog.close();
-});
+for (const modal of [dialog, imageDialog]) {
+  let backdropPress = false;
+  modal.addEventListener('pointerdown', event => { backdropPress = event.target === modal; });
+  modal.addEventListener('click', event => {
+    if (backdropPress && event.target === modal) modal.close();
+  });
+}
 dialog.addEventListener('close', () => {
-  requestNumber++;
   opener?.focus({ preventScroll: true });
   const url = new URL(location.href);
   if (url.searchParams.has('project')) {

@@ -504,15 +504,46 @@ body:has(.project-dialog[open]) {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.project-photo-button {
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  cursor: zoom-in;
+}
+
 .project-gallery-photo {
   display: block;
-  width: 100%;
+  max-width: 100%;
   max-height: min(48dvh, 27rem);
-  aspect-ratio: 19 / 11;
-  object-fit: contain;
-  border: 1px solid var(--line);
-  border-radius: 0.625rem;
-  background: var(--accent-soft);
+  clip-path: inset(0.8% round 0.75rem);
+}
+
+.project-image-dialog {
+  max-width: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overscroll-behavior: contain;
+}
+
+.project-image-dialog::backdrop {
+  background: rgb(20 35 62 / 78%);
+}
+
+.project-image-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.25rem 0.25rem 0.5rem;
+}
+
+.project-image-dialog .project-gallery-photo {
+  margin-inline: auto;
+  max-height: calc(100dvh - 5.5rem);
 }
 
 .project-gallery figcaption {
@@ -925,6 +956,22 @@ body:has(.project-dialog[open]) {
 
   .experience-link .experience {
     padding-block: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-dialog[open] {
+    animation: project-dialog-enter 240ms ease-out;
+  }
+}
+
+@keyframes project-dialog-enter {
+  from {
+    transform: translateY(6px);
+  }
+
+  to {
+    transform: none;
   }
 }
 
