@@ -1,0 +1,17 @@
+{
+  "title": "Customer Database Consolidation",
+  "year": 2024,
+  "featured": false,
+  "label": "CS 405G team coursework · University of Kentucky",
+  "summary": "Handled database migration and deduplication on a five-person team that consolidated customer and receipt data across three MariaDB databases.",
+  "description": "For CS 405G at the University of Kentucky in 2024, I handled database migration and deduplication on a five-person team. We combined our MariaDB database with databases from two other teams. The three schemas organized customers, addresses, and phone numbers differently. One kept contact details together, while the others split them across related tables.\n\nThe migration had to account for overlapping customers and IDs that meant different things in different databases. Some customers appeared under different IDs with matching names and addresses. Because receipts referenced buyers and sellers by their database IDs, consolidating the data also required reconciling those references.",
+  "tags": [
+    "SQL",
+    "MariaDB",
+    "Relational Databases",
+    "Data Migration",
+    "Data Deduplication"
+  ],
+  "photos": [],
+  "primaryPhoto": null
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Study Resource App",
+  "year": 2025,
+  "featured": false,
+  "label": "CS 498 team coursework · University of Kentucky",
+  "summary": "Built a web app on a four-person team that let students create study sets and practice with flashcards, quizzes, and games.",
+  "description": "For CS 498 at the University of Kentucky in 2025, our four-person team built a web app where students could create and edit study sets and practice with Flip Cards, Identify, Time Attack, and Match. All four modes used the same active study set. We built the API with Node.js and Express, used Firebase Authentication for sign-in, and stored each user's study sets in Firestore.\n\nI focused on the interface across the app. I refined the overall layout, built animations that responded to user actions, and added accessibility controls, including an option to increase text size. We also discussed a future read-aloud mode that would speak study content for blind and low-vision students.",
+  "tags": [
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Node.js",
+    "Express",
+    "Firebase Authentication",
+    "Firestore",
+    "Web Accessibility"
+  ],
+  "photos": [],
+  "primaryPhoto": null
+}

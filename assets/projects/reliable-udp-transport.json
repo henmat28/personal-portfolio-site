@@ -1,0 +1,18 @@
+{
+  "title": "TCP & UDP Network Programming",
+  "year": 2025,
+  "featured": false,
+  "label": "CS 371 coursework · University of Kentucky",
+  "summary": "Built a concurrent TCP echo server in C with Linux epoll, then adapted it to UDP and added retransmission to recover dropped packets.",
+  "description": "I built these two projects for CS 371: Introduction to Computer Networking at the University of Kentucky in spring 2025. In the first assignment, I used Linux epoll in a single-threaded TCP echo server to handle multiple client connections. A multithreaded client measured round-trip latency and request rates per thread and across all threads.\n\nIn the second assignment, I adapted the application to UDP and measured packet loss as more client threads sent requests. I implemented a stop-and-wait protocol with sequence numbers and timeout-based retransmission to recover dropped packets. In the course demo, I checked delivery by comparing requests sent with responses received.",
+  "tags": [
+    "C",
+    "Linux",
+    "TCP & UDP Sockets",
+    "epoll",
+    "Concurrent Programming",
+    "Network Protocols"
+  ],
+  "photos": [],
+  "primaryPhoto": null
+}

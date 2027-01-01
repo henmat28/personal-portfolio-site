@@ -1,0 +1,25 @@
+{
+  "title": "Daybook",
+  "year": 2027,
+  "featured": true,
+  "label": "Desktop & mobile app development · Personal project",
+  "summary": "An offline-first planner for macOS, Windows, and iPhone that combines daily check-ins, tasks, goals, and habit tracking in one app.",
+  "description": "I built Daybook to plan my day and track what I followed through on. The Today view brings together check-ins, priorities, tasks, and routines alongside quick logs for water and reading. Weekly planning, goals, and reviews help me see progress over time.\n\nThe app uses a shared React and TypeScript interface, with SwiftUI and WebKit on macOS and iPhone and Electron on Windows. It works offline and can sync an encrypted planner history across paired devices through a private Cloudflare Worker. A shared Google Calendar connection brings appointments into the planner and lets users add selected reminders to their calendar.\n\nI built Daybook for my personal use and have no plans to release it publicly at this time.",
+  "tags": [
+    "TypeScript",
+    "React",
+    "SwiftUI",
+    "WebKit",
+    "Electron",
+    "Cloudflare Workers",
+    "Google Calendar API"
+  ],
+  "photos": [
+    {
+      "src": "assets/project-photos/daybook/daybook-today.png",
+      "alt": "Daybook’s Today screen on macOS, with a week strip, morning check-in, priorities, tasks, and water and reading trackers.",
+      "description": "The Today view brings the day’s priorities, routines, and check-ins together. The screenshot uses sample entries."
+    }
+  ],
+  "primaryPhoto": "assets/project-photos/daybook/daybook-today.png"
+}
