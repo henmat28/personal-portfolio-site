@@ -1,0 +1,29 @@
+{
+  "title": "Automated Liquid Dilution System",
+  "year": 2023,
+  "featured": false,
+  "label": "EGR 215 team coursework · University of Kentucky",
+  "summary": "Designed the rotating sample base for a food science lab prototype that used a motorized pipette and computer vision to prepare three dilutions.",
+  "description": "For EGR 215 at the University of Kentucky, our four-person team built a prototype for a food science lab to prepare three 30 mL samples at different concentrations. The system was designed to add 3, 2, and 1 mL of flavor concentrate to cups starting at 27, 28, and 29 mL, using a pipette that transferred 1 mL at a time.\n\nI was responsible for the rotating base. It held the concentrate cup and three output cups, positioned each cup under the pipette, and used dividers to give the webcam a more consistent background. The team integrated the base with a motorized lift and pipette. The MATLAB vision system used the webcam to measure the distance from the pipette tip to the liquid surface and guide the lift.\n\nAt the final presentation, the prototype could make individual transfers. A full three-cup trial and repeatability testing were the next steps.",
+  "tags": [
+    "MATLAB",
+    "Arduino",
+    "Computer Vision",
+    "CAD",
+    "Mechatronics",
+    "Prototyping"
+  ],
+  "photos": [
+    {
+      "src": "assets/project-photos/automated-liquid-dilution-system/rotating-base.jpeg",
+      "alt": "Wooden rotating base with four divided cup positions beside the prototype pipette lift.",
+      "description": "The rotating base brings the concentrate cup and three output cups under the pipette. Dividers separate the cup positions and provide a background for the webcam."
+    },
+    {
+      "src": "assets/project-photos/automated-liquid-dilution-system/assembly-model.png",
+      "alt": "CAD model of the vertical pipette lift above the four-position rotating base.",
+      "description": "The assembly model shows how the pipette lift aligns with the cup positions on the base."
+    }
+  ],
+  "primaryPhoto": "assets/project-photos/automated-liquid-dilution-system/rotating-base.jpeg"
+}
